@@ -16,10 +16,24 @@ HEADERS = {
     "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8",
 }
 
-REGIONS = [
-    "서울", "인천", "경기", "강원", "대전", "세종",
-    "충북", "충남", "대구", "울산", "부산", "경북",
-    "경남", "광주", "전북", "전남", "제주",
+REGION_RULES = [
+    ("서울", r"(서울|강남|서초|송파|강동|마포|용산|종로|중구|은평|노원|도봉|강북|성북|동대문|광진|성동|영등포|구로|금천|관악|동작|양천|강서)"),
+    ("경기", r"(경기|수원|성남|분당|고양|일산|용인|부천|안산|안양|남양주|화성|동탄|평택|의정부|파주|운정|김포|광명|하남|미사|군포|오산|이천|양주|구리|안성|포천|여주|연천|가평)"),
+    ("인천", r"(인천|송도|청라|부평|남동|연수|계양|미추홀)"),
+    ("강원", r"(강원|춘천|원주|강릉|속초|동해|삼척|홍천|횡성|평창|정선)"),
+    ("대전", r"(대전|서구|유성|대덕)"),
+    ("세종", r"(세종)"),
+    ("충북", r"(충북|청주|충주|제천)"),
+    ("충남", r"(충남|천안|아산|서산|당진|보령|논산)"),
+    ("대구", r"(대구|수성|달서)"),
+    ("울산", r"(울산)"),
+    ("부산", r"(부산|해운대|부산진|동래|사하)"),
+    ("경북", r"(경북|포항|구미|경주|안동|경산)"),
+    ("경남", r"(경남|창원|김해|양산|진주|거제)"),
+    ("광주", r"(광주|광산)"),
+    ("전북", r"(전북|전주|익산|군산)"),
+    ("전남", r"(전남|여수|순천|목포)"),
+    ("제주", r"(제주|서귀포)"),
 ]
 
 OT_KEYWORDS = ("작업치료", "감통", "감각통합", "OT", "발달치료")
@@ -31,9 +45,9 @@ def make_id(source: str, url: str, key: str) -> str:
 
 
 def guess_region(text: str) -> str:
-    for r in REGIONS:
-        if re.search(rf"(^|[\s,·/\[]){r}([\s,·/\]시도]|$)", text):
-            return r
+    for region, pattern in REGION_RULES:
+        if re.search(pattern, text):
+            return region
     return "기타"
 
 
@@ -62,28 +76,61 @@ def parse_thankyouot() -> list[dict]:
     items = []
     seen = set()
 
-    for a in soup.select("a[href]"):
-        href = a.get("href", "").strip()
-        title = " ".join(a.get_text(" ", strip=True).split())
-        if not title or len(title) < 6:
+    # 1차: 테이블/리스트/카드 행 단위 파싱
+    containers = soup.select("table tbody tr, ul li, .board-list > div, .list-item")
+    for el in containers:
+        text = " ".join(el.get_text(" ", strip=True).split())
+        if len(text) < 12:
             continue
-        if not re.search(r"/(board1|view|article|post|job)", href) and "작업치료" not in title:
+        if "작업치료" not in text and "OT" not in text and "채용" not in text and "모집" not in text:
+            continue
+        if "주간 BEST" in text or "임금 제시 공고" in text:
             continue
 
-        full_url = urljoin(url, href)
-        if full_url in seen or full_url.rstrip("/") == url:
+        link = el.select_one("a[href]")
+        href = urljoin(url, link.get("href", "")) if link else url
+        if href in seen and href != url:
             continue
-        seen.add(full_url)
 
-        row_text = " ".join(a.parent.get_text(" ", strip=True).split()) if a.parent else title
+        title = " ".join(link.get_text(" ", strip=True).split()) if link else text[:70]
+        if len(title) < 4:
+            continue
+
+        key = f"{title}|{text[:60]}"
+        item_id = make_id("thankyouot", href, key)
+        if item_id in seen:
+            continue
+        seen.add(item_id)
+
         items.append({
-            "id": make_id("thankyouot", full_url, title),
+            "id": item_id,
             "source": "땡큐오티",
             "title": title,
-            "region": guess_region(row_text),
-            "summary": row_text[:180],
-            "url": full_url,
+            "region": guess_region(text),
+            "summary": text[:180],
+            "url": href,
         })
+
+    # 2차 fallback: 컨테이너가 안 잡히면 링크 기준으로라도 수집
+    if not items:
+        for a in soup.select("a[href]"):
+            title = " ".join(a.get_text(" ", strip=True).split())
+            href = urljoin(url, a.get("href", "").strip())
+            if "작업치료" not in title or len(title) < 6:
+                continue
+            item_id = make_id("thankyouot", href, title)
+            if item_id in seen:
+                continue
+            seen.add(item_id)
+            row_text = " ".join(a.parent.get_text(" ", strip=True).split()) if a.parent else title
+            items.append({
+                "id": item_id,
+                "source": "땡큐오티",
+                "title": title,
+                "region": guess_region(row_text),
+                "summary": row_text[:180],
+                "url": href,
+            })
 
     return items[:40]
 
@@ -107,14 +154,15 @@ def parse_isorimall() -> list[dict]:
 
         link = tr.select_one("a[href]")
         href = urljoin(url, link.get("href", "")) if link else url
-        org = cols[1] if len(cols) > 1 else ""
-        title = cols[2] if len(cols) > 2 else row_text[:80]
-        period = cols[3] if len(cols) > 3 else ""
+        status = cols[1] if len(cols) > 1 else ""
+        org = cols[2] if len(cols) > 2 else ""
+        title = cols[3] if len(cols) > 3 else row_text[:80]
+        period = cols[4] if len(cols) > 4 else ""
 
         items.append({
             "id": make_id("isorimall", href, f"{org}|{title}|{period}"),
             "source": "아이소리몰",
-            "title": f"[{org}] {title}".strip(),
+            "title": f"[{status}] {org} - {title}".strip(" -"),
             "region": guess_region(row_text),
             "summary": f"모집기간: {period} · {row_text[:140]}",
             "url": href,
