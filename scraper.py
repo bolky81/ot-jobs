@@ -60,6 +60,7 @@ def fetch_html(url: str, timeout: int = 15) -> str | None:
         res = requests.get(url, headers=HEADERS, timeout=timeout, allow_redirects=True)
         res.raise_for_status()
         res.encoding = res.apparent_encoding or "utf-8"
+        print(f"[OK] {url} status={res.status_code} len={len(res.text)}")
         return res.text
     except Exception as exc:
         print(f"[WARN] fetch failed ({url}): {exc}")
@@ -76,7 +77,6 @@ def parse_thankyouot() -> list[dict]:
     items = []
     seen = set()
 
-    # 1차: 테이블/리스트/카드 행 단위 파싱
     containers = soup.select("table tbody tr, ul li, .board-list > div, .list-item")
     for el in containers:
         text = " ".join(el.get_text(" ", strip=True).split())
@@ -89,15 +89,11 @@ def parse_thankyouot() -> list[dict]:
 
         link = el.select_one("a[href]")
         href = urljoin(url, link.get("href", "")) if link else url
-        if href in seen and href != url:
-            continue
-
         title = " ".join(link.get_text(" ", strip=True).split()) if link else text[:70]
         if len(title) < 4:
             continue
 
-        key = f"{title}|{text[:60]}"
-        item_id = make_id("thankyouot", href, key)
+        item_id = make_id("thankyouot", href, f"{title}|{text[:60]}")
         if item_id in seen:
             continue
         seen.add(item_id)
@@ -111,7 +107,6 @@ def parse_thankyouot() -> list[dict]:
             "url": href,
         })
 
-    # 2차 fallback: 컨테이너가 안 잡히면 링크 기준으로라도 수집
     if not items:
         for a in soup.select("a[href]"):
             title = " ".join(a.get_text(" ", strip=True).split())
@@ -146,7 +141,7 @@ def parse_isorimall() -> list[dict]:
 
     for tr in soup.select("table tbody tr"):
         cols = [" ".join(td.get_text(" ", strip=True).split()) for td in tr.select("td")]
-        if len(cols) < 4:
+        if len(cols) < 3:
             continue
         row_text = " ".join(cols)
         if not is_ot_related(row_text):
@@ -154,15 +149,14 @@ def parse_isorimall() -> list[dict]:
 
         link = tr.select_one("a[href]")
         href = urljoin(url, link.get("href", "")) if link else url
-        status = cols[1] if len(cols) > 1 else ""
-        org = cols[2] if len(cols) > 2 else ""
-        title = cols[3] if len(cols) > 3 else row_text[:80]
-        period = cols[4] if len(cols) > 4 else ""
+        org = cols[1] if len(cols) > 1 else ""
+        title = cols[2] if len(cols) > 2 else row_text[:80]
+        period = cols[3] if len(cols) > 3 else ""
 
         items.append({
             "id": make_id("isorimall", href, f"{org}|{title}|{period}"),
             "source": "아이소리몰",
-            "title": f"[{status}] {org} - {title}".strip(" -"),
+            "title": f"[{org}] {title}".strip(),
             "region": guess_region(row_text),
             "summary": f"모집기간: {period} · {row_text[:140]}",
             "url": href,
