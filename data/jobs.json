@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-28T23:33:21.586979+00:00",
+  "updated_at": "2026-12-29T23:28:28.642659+00:00",
   "sources_status": {
     "thankyouot": 0,
     "isorimall": 2
   },
-  "count": 2,
+  "count": 4,
   "jobs": [
     {
       "id": "511bd471fad3",
@@ -23,6 +23,24 @@
       "summary": "모집기간: 급구))동탄씨앤씨아동발달센터에서 감각통합치료사님을 모십니다. · 168595 D-61 동탄C&C아동발달센터 급구))동탄씨앤씨아동발달센터에서 감각통합치료사님을 모십니다. 2026-12-28 ~ 2027-02-28 12-28",
       "url": "https://www.isorimall.com/job-community/view/367762/?page=1&searchword=&qtype=구인&sjob_city=",
       "seen_at": "2026-12-28T23:33:21.586979+00:00"
+    },
+    {
+      "id": "d913881ec02b",
+      "source": "아이소리몰",
+      "title": "[D-Day] 엄소아과 아동발달 클리닉",
+      "region": "경기",
+      "summary": "모집기간: [일산/김포/파주] 감통/작업 치료사를 모십니다. · 168700 D-Day 엄소아과 아동발달 클리닉 [일산/김포/파주] 감통/작업 치료사를 모십니다. 2026-12-29 ~ 2026-12-30 12-29",
+      "url": "https://www.isorimall.com/job-community/view/367922/?page=1&searchword=&qtype=구인&sjob_city=",
+      "seen_at": "2026-12-29T23:28:28.642659+00:00"
+    },
+    {
+      "id": "a70c0af58ac5",
+      "source": "아이소리몰",
+      "title": "[D-32] 꿈나래 아동발달센터",
+      "region": "서울",
+      "summary": "모집기간: (서울 강동구)감각통합 선생님 모십니다 · 168692 D-32 꿈나래 아동발달센터 (서울 강동구)감각통합 선생님 모십니다 2026-12-29 ~ 2027-01-31 12-29",
+      "url": "https://www.isorimall.com/job-community/view/367914/?page=1&searchword=&qtype=구인&sjob_city=",
+      "seen_at": "2026-12-29T23:28:28.642659+00:00"
     }
   ]
 }
