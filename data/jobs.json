@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-29T23:28:28.642659+00:00",
+  "updated_at": "2026-12-30T23:29:47.017096+00:00",
   "sources_status": {
     "thankyouot": 0,
-    "isorimall": 2
+    "isorimall": 1
   },
-  "count": 4,
+  "count": 5,
   "jobs": [
     {
       "id": "511bd471fad3",
@@ -41,6 +41,15 @@
       "summary": "모집기간: (서울 강동구)감각통합 선생님 모십니다 · 168692 D-32 꿈나래 아동발달센터 (서울 강동구)감각통합 선생님 모십니다 2026-12-29 ~ 2027-01-31 12-29",
       "url": "https://www.isorimall.com/job-community/view/367914/?page=1&searchword=&qtype=구인&sjob_city=",
       "seen_at": "2026-12-29T23:28:28.642659+00:00"
+    },
+    {
+      "id": "03b7881bc220",
+      "source": "아이소리몰",
+      "title": "[D-59] 우리바람아동발달센터",
+      "region": "경기",
+      "summary": "모집기간: [평택][구인] 우리바람아동발달센터에서 감각통합(작업치료사)... · 168789 D-59 우리바람아동발달센터 [평택][구인] 우리바람아동발달센터에서 감각통합(작업치료사)... 2026-12-31 ~ 2027-02-28 12-31",
+      "url": "https://www.isorimall.com/job-community/view/368077/?page=1&searchword=&qtype=구인&sjob_city=",
+      "seen_at": "2026-12-30T23:29:47.017096+00:00"
     }
   ]
 }
