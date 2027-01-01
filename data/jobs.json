@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-31T23:28:23.776190+00:00",
+  "updated_at": "2027-01-01T23:27:34.066364+00:00",
   "sources_status": {
     "thankyouot": 0,
-    "isorimall": 1
+    "isorimall": 3
   },
-  "count": 6,
+  "count": 9,
   "jobs": [
     {
       "id": "511bd471fad3",
@@ -59,6 +59,33 @@
       "summary": "모집기간: (서울 강동구)감각통합 선생님 모십니다 · 168846 D-30 꿈나래 아동발달센터 (서울 강동구)감각통합 선생님 모십니다 2026-12-31 ~ 2027-01-31 12-31",
       "url": "https://www.isorimall.com/job-community/view/368188/?page=1&searchword=&qtype=구인&sjob_city=",
       "seen_at": "2026-12-31T23:28:23.776190+00:00"
+    },
+    {
+      "id": "6c0e4d4363ab",
+      "source": "아이소리몰",
+      "title": "[D-29] 정심리발달상담센터",
+      "region": "기타",
+      "summary": "모집기간: [정심리발달상담센터] 감각통합치료사 / 심리운동 치료사 선생... · 168898 D-29 정심리발달상담센터 [정심리발달상담센터] 감각통합치료사 / 심리운동 치료사 선생... 2027-01-02 ~ 2027-01-31 01-02",
+      "url": "https://www.isorimall.com/job-community/view/368253/?page=1&searchword=&qtype=구인&sjob_city=",
+      "seen_at": "2027-01-01T23:27:34.066364+00:00"
+    },
+    {
+      "id": "15a2687e4288",
+      "source": "아이소리몰",
+      "title": "[D-20] 같이있는아동발달센터",
+      "region": "경기",
+      "summary": "모집기간: (용인시 처인구) 감각통합치료사를 모집합니다. · 168891 D-20 같이있는아동발달센터 (용인시 처인구) 감각통합치료사를 모집합니다. 2027-01-01 ~ 2027-01-22 01-01",
+      "url": "https://www.isorimall.com/job-community/view/368246/?page=1&searchword=&qtype=구인&sjob_city=",
+      "seen_at": "2027-01-01T23:27:34.066364+00:00"
+    },
+    {
+      "id": "784cf032cf1b",
+      "source": "아이소리몰",
+      "title": "[D-07] 소울 감각통합연구소",
+      "region": "부산",
+      "summary": "모집기간: [급구!!부산 동래구] 소울감각통합연구소 감각통합치료사 모집... · 168879 D-07 소울 감각통합연구소 [급구!!부산 동래구] 소울감각통합연구소 감각통합치료사 모집... 2027-01-01 ~ 2027-01-09 01-01",
+      "url": "https://www.isorimall.com/job-community/view/368234/?page=1&searchword=&qtype=구인&sjob_city=",
+      "seen_at": "2027-01-01T23:27:34.066364+00:00"
     }
   ]
 }
